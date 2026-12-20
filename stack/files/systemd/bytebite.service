@@ -1,0 +1,19 @@
+[Unit]
+Description=Byte Bite (Caddy + API + Postgres)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+RequiresMountsFor=/srv/bytebite
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+RuntimeDirectory=bytebite
+RuntimeDirectoryMode=0700
+ExecStartPre=/opt/bytebite/bin/fetch-secrets.sh
+ExecStart=/usr/bin/docker compose --env-file /etc/bytebite/bytebite.conf -f /opt/bytebite/compose.yaml up -d --pull always --remove-orphans
+ExecStop=/usr/bin/docker compose --env-file /etc/bytebite/bytebite.conf -f /opt/bytebite/compose.yaml down
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target

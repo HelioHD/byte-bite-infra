@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly Byte Bite backup (03:30 in Brasília)
+
+[Timer]
+OnCalendar=*-*-* 06:30:00 UTC
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

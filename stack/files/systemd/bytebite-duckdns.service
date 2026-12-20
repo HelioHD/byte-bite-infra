@@ -1,0 +1,8 @@
+[Unit]
+Description=Point the DuckDNS name at this VM
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/bytebite/bin/duckdns.sh

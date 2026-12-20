@@ -1,0 +1,8 @@
+[Unit]
+Description=Nightly pg_dump + photos to Object Storage
+Requisite=bytebite.service
+After=bytebite.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/bytebite/bin/backup.sh

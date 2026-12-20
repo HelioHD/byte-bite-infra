@@ -1,0 +1,6 @@
+# Copy to backend.hcl with the values printed by the bootstrap output, then: terraform init -backend-config=backend.hcl
+bucket              = "byte-bite-tfstate"
+namespace           = "your-namespace"
+key                 = "byte-bite/terraform.tfstate"
+region              = "sa-saopaulo-1"
+config_file_profile = "DEFAULT"

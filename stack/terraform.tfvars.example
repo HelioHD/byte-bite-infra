@@ -1,0 +1,7 @@
+tenancyOcid      = "ocid1.tenancy.oc1..xxxx"
+compartmentOcid  = "ocid1.compartment.oc1..xxxx"
+adminCidr        = "203.0.113.7/32"
+sshPublicKeyPath = "~/.ssh/id_ed25519.pub"
+duckdnsSubdomain = "bytebite"
+duckdnsToken     = "paste-the-duckdns-token"
+budgetAlertEmail = "you@example.com"
